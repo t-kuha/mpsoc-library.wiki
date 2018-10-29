@@ -1,5 +1,11 @@
 ***
 
+#### OpenBLAS
+```bash
+$ make -j`nproc` HOSTCC=gcc CROSS=1 TARGET=ARMV8 PREFIX=<Destination> install 
+```
+
+
 #### gflags
 
 ```bash
