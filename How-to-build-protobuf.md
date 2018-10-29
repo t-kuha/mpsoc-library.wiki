@@ -1,5 +1,20 @@
 ***
 
+#### gflags
+
+```bash
+# Configuration
+cmake .. -G"Unix Makefiles" \
+-DCMAKE_TOOLCHAIN_FILE=toolchain.make \
+-DCMAKE_INSTALL_PREFIX=<Destination> \
+-DCMAKE_BUILD_TYPE=Release \
+-DBUILD_SHARED_LIBS=ON
+
+# Build & install
+$ make -j`nproc` install
+```
+
+
 #### glog
 
 ```bash
