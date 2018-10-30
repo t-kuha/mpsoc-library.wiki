@@ -55,3 +55,16 @@ $ ./configure ${CONFIGURE_FLAGS}\
 $ make clean
 $ make -j`nproc` install
 ```
+
+
+#### hdf5
+
+```bash
+# Configuration
+
+
+# Copy H5Tinit.c & H5lib_settings.c into "src"
+
+# Build & install
+$ make -j`nproc` install
+```
