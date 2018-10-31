@@ -61,7 +61,7 @@ $ make -j`nproc` install
 
 # Configuration
 ```bash
-./configure --prefix=`pwd`/_mpsoc --host=arm-linux-gnueabihf \
+./configure --prefix=`pwd`/_mpsoc --host=arm-none-linux \
 --enable-shared \
 hdf5_cv_system_scope_threads=yes \
 hdf5_cv_ldouble_to_long_special=no \
