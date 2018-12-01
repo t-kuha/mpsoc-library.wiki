@@ -67,7 +67,7 @@ g++ \
 tensorflow/contrib/lite/tools/make/gen/label_image.o \
 tensorflow/contrib/lite/tools/make/gen/bitmap_helpers.o \
 tensorflow/contrib/lite/tools/make/gen/linux_aarch64/lib/libtensorflow-lite.a \
--o tensorflow/contrib/lite/tools/make/gen/label_image
+-o tensorflow/contrib/lite/tools/make/gen/label_image -ldl -lpthread
 ```
 
 - Result:
