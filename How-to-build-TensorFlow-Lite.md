@@ -18,3 +18,13 @@ $ make -f tensorflow/contrib/lite/tools/make/Makefile -j`nproc` \
 ***
 
 #### Run example
+
+- Download example models from [here](https://storage.googleapis.com/download.tensorflow.org/models/tflite/mobilenet_v1_224_android_quant_2017_11_08.zip)
+
+```bash
+# minimal
+$ bin/minimal mobilenet_quant_v1_224.tflite
+
+# benchmark
+$ bin/benchmark_model --graph=mobilenet_quant_v1_224.tflite
+```
