@@ -4,6 +4,7 @@
 
   - https://github.com/tensorflow/tensorflow/archive/v1.12.0.tar.gz
 
+- Edit _tensorflow/contrib/lite/tools/make/Makefile_ to remove "-lz"
 
 - Build
 ```bash
@@ -15,8 +16,8 @@ $ make -f tensorflow/contrib/lite/tools/make/Makefile -j`nproc` \
 
 - Output is in _tensorflow/contrib/lite/tools/make/gen/linux_aarch64_
 
-***
 
+***
 #### Run example
 
 - Download example models from [here](https://storage.googleapis.com/download.tensorflow.org/models/tflite/mobilenet_v1_224_android_quant_2017_11_08.zip)
@@ -28,3 +29,44 @@ $ bin/minimal mobilenet_quant_v1_224.tflite
 # benchmark
 $ bin/benchmark_model --graph=mobilenet_quant_v1_224.tflite
 ```
+
+
+***
+#### Build _label\_image_
+
+```bash
+g++ \
+-std=c++11 \
+tensorflow/contrib/lite/examples/label_image/label_image.cc \
+-I. \
+-I./tensorflow \
+-I./tensorflow/contrib/lite/tools/make/downloads \
+-I./tensorflow/contrib/lite/tools/make/downloads/eigen \
+-I./tensorflow/contrib/lite/tools/make/downloads/absl \
+-I./tensorflow/contrib/lite/tools/make/downloads/gemmlowp \
+-I./tensorflow/contrib/lite/tools/make/downloads/neon_2_sse \
+-I./tensorflow/contrib/lite/tools/make/downloads/farmhash/src \
+-I./tensorflow/contrib/lite/tools/make/downloads/flatbuffers/include \
+-c -o tensorflow/contrib/lite/tools/make/gen/label_image.o
+
+g++ \
+-std=c++11 \
+tensorflow/contrib/lite/examples/label_image/bitmap_helpers.cc \
+-I. \
+-I./tensorflow \
+-I./tensorflow/contrib/lite/tools/make/downloads \
+-I./tensorflow/contrib/lite/tools/make/downloads/eigen \
+-I./tensorflow/contrib/lite/tools/make/downloads/absl \
+-I./tensorflow/contrib/lite/tools/make/downloads/gemmlowp \
+-I./tensorflow/contrib/lite/tools/make/downloads/neon_2_sse \
+-I./tensorflow/contrib/lite/tools/make/downloads/farmhash/src \
+-I./tensorflow/contrib/lite/tools/make/downloads/flatbuffers/include \
+-c -o tensorflow/contrib/lite/tools/make/gen/bitmap_helpers.o
+
+g++ \
+tensorflow/contrib/lite/tools/make/gen/label_image.o \
+tensorflow/contrib/lite/tools/make/gen/bitmap_helpers.o \
+tensorflow/contrib/lite/tools/make/gen/linux_aarch64/lib/libtensorflow-lite.a \
+-o tensorflow/contrib/lite/tools/make/gen/label_image
+```
+
