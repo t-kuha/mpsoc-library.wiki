@@ -70,3 +70,17 @@ tensorflow/contrib/lite/tools/make/gen/linux_aarch64/lib/libtensorflow-lite.a \
 -o tensorflow/contrib/lite/tools/make/gen/label_image
 ```
 
+- Result:
+
+```bash
+$ label_image
+Loaded model ./mobilenet_quant_v1_224.tflite
+resolved reporter
+invoked 
+average time: 19.531 ms 
+0.666667: 458 bow tie
+0.290196: 653 military uniform
+0.0117647: 835 suit
+0.00784314: 611 jersey
+0.00392157: 922 book jacket
+```
