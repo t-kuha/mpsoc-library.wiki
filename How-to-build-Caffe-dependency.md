@@ -47,7 +47,7 @@ $ make -j`nproc` install
 
 ```bash
 $ mkdir _protoc_host
-$ ./autogen
+$ ./autogen.sh
 $ ./configure --prefix=<protobuf output for host>
 $ make -j`nproc` install
 ```
@@ -65,7 +65,7 @@ $ make -j`nproc` install
 
 #### hdf5
 
-# Configuration
+- Configuration
 ```bash
 ./configure --prefix=`pwd`/_mpsoc --host=arm-none-linux \
 --enable-shared \
@@ -76,7 +76,7 @@ hdf5_cv_ldouble_to_llong_accurate=yes \
 hdf5_cv_llong_to_ldouble_correct=yes
 ```
 
--  Copy H5Tinit.c & H5lib_settings.c into "src"
+- Copy H5Tinit.c & H5lib_settings.c into "src"
 
 - Edit Makefile
 
