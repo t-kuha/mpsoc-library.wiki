@@ -47,6 +47,46 @@ $ cmake .. -G"Unix Makefiles" -DCMAKE_TOOLCHAIN_FILE=toolchain.make \
 # Build & install
 $ make -j`nproc` install
 ```
+
+#### leveldb
+
+```bash
+$ CC=aarch64-linux-gnu-gcc CXX=aarch64-linux-gnu-g++ make -j`nproc`
+$ cp -R ./include/leveldb <lib output dir>/include/
+$ cp -R ./out-shared/libleveldb* <lib output dir>/lib
+$ cp -R ./out-static/lib*.a <lib output dir>/lib
+```
+
+#### LMDB
+
+- Modify Makefile
+
+  - Before:
+
+  ```Makefile
+  CC      = gcc
+  AR      = ar
+  OPT = -O2 -g
+     ...
+  prefix  = /usr/local
+  ```
+
+  - After:
+
+  ```Makefile
+  CC      = aarch64-linux-gnu-gcc
+  AR      = aarch64-linux-gnu-ar
+  OPT = -O3
+     ...
+  prefix  = <lib output dir>
+  ```
+  
+- Build
+
+```bash
+$ make -j`nproc` install
+```
+
 #### OpenBLAS
 ```bash
 # Via Makefile
@@ -79,6 +119,17 @@ $ make clean
 $ make -j`nproc` install
 ```
 
+#### snappy
+
+```bash
+$ cmake ..\
+> -G"Unix Makefiles" \
+> -DCMAKE_TOOLCHAIN_FILE=toolchain.make \
+> -DCMAKE_INSTALL_PREFIX=<output dir> \
+> -DBUILD_SHARED_LIBS=ON \
+> -DSNAPPY_BUILD_TESTS=OFF
+$ make -j`nproc` install
+```
 
 #### hdf5
 
