@@ -7,7 +7,8 @@ $ make -j`nproc` HOSTCC=gcc CROSS=1 TARGET=ARMV8 PREFIX=<Destination> install
 
 # or with CMake...
 $ cmake .. -G"Unix Makefiles" -DCMAKE_TOOLCHAIN_FILE=toolchain.make \
--DCMAKE_BUILD_TYPE=Release -DNOFORTRAN=1 -DBUILD_SHARED_LIBS=1 -DCMAKE_INSTALL_PREFIX=`pwd`/_install
+-DCMAKE_BUILD_TYPE=Release -DNOFORTRAN=1 -DBUILD_SHARED_LIBS=1 \
+-DCMAKE_INSTALL_PREFIX=`pwd`/_install
 ```
 
 
