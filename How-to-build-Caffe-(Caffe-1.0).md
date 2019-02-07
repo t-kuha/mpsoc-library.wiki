@@ -28,8 +28,8 @@
   
   BLAS := open
   
-  INCLUDE_DIRS := <Path to zynq-library repo>/dl-framework/caffe-dependency/include <Path to zynq-library repo>/imaging/opencv/include
-  LIBRARY_DIRS := <Path to zynq-library repo>/dl-framework/caffe-dependency/lib <Path to zynq-library repo>/imaging/opencv/lib
+  INCLUDE_DIRS := <Path to zynq-library repo>/dl-framework/caffe-dependency/include
+  LIBRARY_DIRS := <Path to zynq-library repo>/dl-framework/caffe-dependency/lib
   ```
 
 #### Build
