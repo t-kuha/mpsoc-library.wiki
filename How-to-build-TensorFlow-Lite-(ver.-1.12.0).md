@@ -35,7 +35,7 @@ $ bin/benchmark_model --graph=mobilenet_quant_v1_224.tflite
 #### Build _label\_image_
 
 ```bash
-g++ \
+aarch64-linux-gnu-g++ \
 -std=c++11 \
 tensorflow/contrib/lite/examples/label_image/label_image.cc \
 -I. \
@@ -49,7 +49,7 @@ tensorflow/contrib/lite/examples/label_image/label_image.cc \
 -I./tensorflow/contrib/lite/tools/make/downloads/flatbuffers/include \
 -c -o tensorflow/contrib/lite/tools/make/gen/label_image.o
 
-g++ \
+aarch64-linux-gnu-g++ \
 -std=c++11 \
 tensorflow/contrib/lite/examples/label_image/bitmap_helpers.cc \
 -I. \
@@ -63,7 +63,7 @@ tensorflow/contrib/lite/examples/label_image/bitmap_helpers.cc \
 -I./tensorflow/contrib/lite/tools/make/downloads/flatbuffers/include \
 -c -o tensorflow/contrib/lite/tools/make/gen/bitmap_helpers.o
 
-g++ \
+aarch64-linux-gnu-g++ \
 tensorflow/contrib/lite/tools/make/gen/label_image.o \
 tensorflow/contrib/lite/tools/make/gen/bitmap_helpers.o \
 tensorflow/contrib/lite/tools/make/gen/linux_aarch64/lib/libtensorflow-lite.a \
