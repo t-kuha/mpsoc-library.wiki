@@ -1,16 +1,24 @@
 ***
 
-#### OpenBLAS
-```bash
-# Via Makefile
-$ make -j`nproc` HOSTCC=gcc CROSS=1 TARGET=ARMV8 PREFIX=<Destination> install 
+#### Boost
+  - Reference: https://stackoverflow.com/questions/29029867/cross-compile-boost-1-57-0-on-ubuntu-for-arm
 
-# or with CMake...
-$ cmake .. -G"Unix Makefiles" -DCMAKE_TOOLCHAIN_FILE=toolchain.make \
--DCMAKE_BUILD_TYPE=Release -DNOFORTRAN=1 -DBUILD_SHARED_LIBS=1 \
--DCMAKE_INSTALL_PREFIX=`pwd`/_install
-```
-
+  ```bash
+  $ ./bootstrap.sh 
+  
+  # Replace the line in project-config.jam:
+  #     using gcc ; 
+  # with
+  #     using gcc : arm64 : aarch64-linux-gnu-g++ ;
+  $ nano project-config.jam 
+  
+  $ ./bjam install toolset=gcc-arm64 \
+  > --prefix=<lib output dir> \
+  > --with-thread \
+  > --with-system \
+  > --with-filesystem \
+  > -j`nproc` 
+  ```
 
 #### gflags
 
@@ -26,7 +34,6 @@ cmake .. -G"Unix Makefiles" \
 $ make -j`nproc` install
 ```
 
-
 #### glog
 
 ```bash
@@ -39,6 +46,16 @@ $ cmake .. -G"Unix Makefiles" -DCMAKE_TOOLCHAIN_FILE=toolchain.make \
 
 # Build & install
 $ make -j`nproc` install
+```
+#### OpenBLAS
+```bash
+# Via Makefile
+$ make -j`nproc` HOSTCC=gcc CROSS=1 TARGET=ARMV8 PREFIX=<Destination> install 
+
+# or with CMake...
+$ cmake .. -G"Unix Makefiles" -DCMAKE_TOOLCHAIN_FILE=toolchain.make \
+-DCMAKE_BUILD_TYPE=Release -DNOFORTRAN=1 -DBUILD_SHARED_LIBS=1 \
+-DCMAKE_INSTALL_PREFIX=`pwd`/_install
 ```
 
 #### protobuf
