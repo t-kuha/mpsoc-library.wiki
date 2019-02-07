@@ -21,8 +21,8 @@ export NM=aarch64-linux-gnu-nm
 export M4=m4
 export TARGET_PREFIX=aarch64-linux-gnu-
 export CONFIGURE_FLAGS="--target=aarch64-gnu-linux --host=aarch64-gnu-linux --build=x86_64-linux"
-export CFLAGS=" -O2 -pipe -g -feliminate-unused-debug-types "
-export CXXFLAGS=" -O2 -pipe -g -feliminate-unused-debug-types "
+export CFLAGS=" -O3 -pipe -feliminate-unused-debug-types "
+export CXXFLAGS=" -O3 -pipe -feliminate-unused-debug-types "
 export LDFLAGS="-Wl,-O1 -Wl,--hash-style=gnu -Wl,--as-needed"
 export CPPFLAGS=""
 export ARCH=arm64
