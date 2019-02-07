@@ -88,9 +88,9 @@ hdf5_cv_llong_to_ldouble_correct=yes
 # is set to ignore the error.
 H5Tinit.c: H5detect$(EXEEXT)
 	LD_LIBRARY_PATH="$$LD_LIBRARY_PATH`echo $(LDFLAGS) |                  \
-		sed -e 's/-L/:/g' -e 's/ //g'`"                               
-	# $(RUNSERIAL) ./H5detect$(EXEEXT) > $@  ||                               
-	#     (test $$HDF5_Make_Ignore && echo "*** Error ignored") ||          
+		sed -e 's/-L/:/g' -e 's/ //g'`" 
+	# $(RUNSERIAL) ./H5detect$(EXEEXT) > $@  || 
+	#     (test $$HDF5_Make_Ignore && echo "*** Error ignored") || 
 	#     ($(RM) $@ ; exit 1)
 
 # Build configuration header file generation
@@ -100,9 +100,9 @@ H5Tinit.c: H5detect$(EXEEXT)
 # is set to ignore the error.
 H5lib_settings.c: H5make_libsettings$(EXEEXT) libhdf5.settings
 	LD_LIBRARY_PATH="$$LD_LIBRARY_PATH`echo $(LDFLAGS) |                  \
-		sed -e 's/-L/:/g' -e 's/ //g'`"                               
-	# $(RUNSERIAL) ./H5make_libsettings$(EXEEXT) > $@  ||                               
-	#     (test $$HDF5_Make_Ignore && echo "*** Error ignored") ||          
+		sed -e 's/-L/:/g' -e 's/ //g'`" 
+	# $(RUNSERIAL) ./H5make_libsettings$(EXEEXT) > $@  || 
+	#     (test $$HDF5_Make_Ignore && echo "*** Error ignored") || 
 	#     ($(RM) $@ ; exit 1)
 ```
 
