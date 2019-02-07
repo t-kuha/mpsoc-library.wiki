@@ -1,6 +1,6 @@
 - Get source from: [https://github.com/opencv/opencv/releases](https://github.com/opencv/opencv/releases)
 
--Build
+- Build
 
 ```bash
 # Configuration
