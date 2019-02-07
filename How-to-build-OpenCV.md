@@ -1,3 +1,7 @@
+- Get source from: [https://github.com/opencv/opencv/releases](https://github.com/opencv/opencv/releases)
+
+-Build
+
 ```bash
 # Configuration
 cmake .. -G"Unix Makefiles" -DCMAKE_TOOLCHAIN_FILE=toolchain.make \
