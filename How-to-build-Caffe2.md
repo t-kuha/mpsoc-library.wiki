@@ -59,7 +59,7 @@ $ cmake .. -G"Unix Makefiles" -DCMAKE_TOOLCHAIN_FILE=toolchain.make \
 -DCMAKE_INSTALL_PREFIX=_install -DCMAKE_BUILD_TYPE=Release \
 -DCMAKE_PREFIX_PATH=< root pf mpsoc-library >/dl-framework/caffe-dependency \
 -DCMAKE_CROSSCOMPILING=1 \
--DCAFFE2_CUSTOM_PROTOC_EXECUTABLE=../build_host_protoc/bin/protoc \
+-DCAFFE2_CUSTOM_PROTOC_EXECUTABLE=`pwd`/../build_host_protoc/bin/protoc \
 -Dglog_DIR=< root pf mpsoc-library >/dl-framework/caffe-dependency \
 -Dgflags_DIR=< root pf mpsoc-library >/dl-framework/caffe-dependency \
 -DBLAS=OpenBLAS -DWITH_BLAS=open \
@@ -67,7 +67,7 @@ $ cmake .. -G"Unix Makefiles" -DCMAKE_TOOLCHAIN_FILE=toolchain.make \
 -DUSE_NCCL=OFF -DUSE_NUMA=OFF -DUSE_MOBILE_OPENGL=OFF \
 -DSLEEF_SUPPORTED_EXTENSIONS="ADVSIMD;SVE" \
 -DSLEEF_SUPPORTED_GNUABI_EXTENSIONS:STRING="ADVSIMD;SVE" \
--DNATIVE_BUILD_DIR=../_sleef
+-DNATIVE_BUILD_DIR=`pwd`/../_sleef
 
 # Build
 $ make -j`nproc` install
