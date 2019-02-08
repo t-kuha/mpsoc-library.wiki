@@ -150,7 +150,8 @@ $ cmake .. -G"Unix Makefiles" -DCMAKE_TOOLCHAIN_FILE=toolchain.make \
 - Copy H5Tinit.c & H5lib_settings.c into top of build directory
 
 - Edit build.cmake
-
+  - src\CMakeFiles\hdf5-shared.dir\build.make
+  - src\CMakeFiles\hdf5-static.dir\build.make
 
 - Build & install
 ```bash
