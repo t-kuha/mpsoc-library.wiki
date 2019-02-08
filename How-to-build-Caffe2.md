@@ -21,7 +21,8 @@ $ git submodule update
 ```bash
 $ scripts/build_host_protoc.sh
 # or more explicitly...
-$ scripts/build_host_protoc.sh --other-flags "-DCMAKE_BUILD_TYPE=Release -Dprotobuf_BUILD_SHARED_LIBS=OFF"
+$ scripts/build_host_protoc.sh \
+--other-flags "-DCMAKE_BUILD_TYPE=Release -Dprotobuf_BUILD_SHARED_LIBS=OFF"
 
 # Copy js_embed
 $ cp ./build_host_protoc/build/js_embed ./build_host_protoc/bin/
@@ -66,7 +67,7 @@ $ cmake .. -G"Unix Makefiles" -DCMAKE_TOOLCHAIN_FILE=../../toolchain.make \
 -DUSE_NCCL=OFF -DUSE_NUMA=OFF -DUSE_MOBILE_OPENGL=OFF \
 -DSLEEF_SUPPORTED_EXTENSIONS="ADVSIMD;SVE" \
 -DSLEEF_SUPPORTED_GNUABI_EXTENSIONS:STRING="ADVSIMD;SVE" \
--DNATIVE_BUILD_DIR=/home/pentaxmedical/data/kuriharat/zynq/work/pytorch/_sleef
+-DNATIVE_BUILD_DIR=../_sleef
 
 # Build
 $ make -j`nproc` install
