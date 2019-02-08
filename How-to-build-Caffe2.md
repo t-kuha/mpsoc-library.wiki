@@ -55,7 +55,7 @@ $ mkdir _caffe2
 $ cd _caffe2
 
 # Configuration
-$ cmake .. -G"Unix Makefiles" -DCMAKE_TOOLCHAIN_FILE=../../toolchain.make \
+$ cmake .. -G"Unix Makefiles" -DCMAKE_TOOLCHAIN_FILE=toolchain.make \
 -DCMAKE_INSTALL_PREFIX=_install -DCMAKE_BUILD_TYPE=Release \
 -DCMAKE_PREFIX_PATH=< root pf mpsoc-library >/dl-framework/caffe-dependency \
 -DCMAKE_CROSSCOMPILING=1 \
