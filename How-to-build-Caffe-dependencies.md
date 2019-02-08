@@ -134,45 +134,22 @@ $ make -j`nproc` install
 #### hdf5
 
 - Configuration
+
 ```bash
-./configure --prefix=`pwd`/_mpsoc --host=arm-none-linux \
---enable-shared \
-hdf5_cv_system_scope_threads=yes \
-hdf5_cv_ldouble_to_long_special=no \
-hdf5_cv_long_to_ldouble_special=no \
-hdf5_cv_ldouble_to_llong_accurate=yes \
-hdf5_cv_llong_to_ldouble_correct=yes
+$ cmake .. -G"Unix Makefiles" -DCMAKE_TOOLCHAIN_FILE=toolchain.make \
+-DCMAKE_BUILD_TYPE=Release \
+-DBUILD_TESTING=OFF \
+-DHDF5_BUILD_TOOLS=OFF \
+-DHDF5_BUILD_EXAMPLES=OFF \
+-DHDF5_ENABLE_Z_LIB_SUPPORT=OFF \
+-DTEST_LFS_WORKS_RUN=1 \
+-DH5_PRINTF_LL_TEST_RUN=1
 ```
 
-- Copy H5Tinit.c & H5lib_settings.c into "src"
+- Copy H5Tinit.c & H5lib_settings.c into top of build directory
 
-- Edit Makefile
+- Edit build.cmake
 
-```Makefile
-# Number format detection
-# The LD_LIBRARY_PATH setting is a kludge.
-# Things should have been all set during H5detect making.
-# Remove the generated .c file if errors occur unless HDF5_Make_Ignore
-# is set to ignore the error.
-H5Tinit.c: H5detect$(EXEEXT)
-	LD_LIBRARY_PATH="$$LD_LIBRARY_PATH`echo $(LDFLAGS) |                  \
-		sed -e 's/-L/:/g' -e 's/ //g'`" 
-	# $(RUNSERIAL) ./H5detect$(EXEEXT) > $@  || 
-	#     (test $$HDF5_Make_Ignore && echo "*** Error ignored") || 
-	#     ($(RM) $@ ; exit 1)
-
-# Build configuration header file generation
-# The LD_LIBRARY_PATH setting is a kludge.
-# Things should have been all set during H5make_libsettings making.
-# Remove the generated .c file if errors occur unless HDF5_Make_Ignore
-# is set to ignore the error.
-H5lib_settings.c: H5make_libsettings$(EXEEXT) libhdf5.settings
-	LD_LIBRARY_PATH="$$LD_LIBRARY_PATH`echo $(LDFLAGS) |                  \
-		sed -e 's/-L/:/g' -e 's/ //g'`" 
-	# $(RUNSERIAL) ./H5make_libsettings$(EXEEXT) > $@  || 
-	#     (test $$HDF5_Make_Ignore && echo "*** Error ignored") || 
-	#     ($(RM) $@ ; exit 1)
-```
 
 - Build & install
 ```bash
