@@ -100,12 +100,12 @@ $ cmake .. -G"Unix Makefiles" -DCMAKE_TOOLCHAIN_FILE=toolchain.make \
 
 #### protobuf
 
-- First, build protoc for host...
+- First, build protoc for host in static linking mode...
 
 ```bash
 $ mkdir _protoc_host
 $ ./autogen.sh
-$ ./configure --prefix=<protobuf output for host>
+$ ./configure --prefix=<protobuf output for host> --enable-shared=no
 $ make -j`nproc` install
 ```
 
@@ -147,7 +147,7 @@ $ cmake .. -G"Unix Makefiles" -DCMAKE_TOOLCHAIN_FILE=toolchain.make \
 -DH5_PRINTF_LL_TEST_RUN=1
 ```
 
-- Copy H5Tinit.c & H5lib_settings.c into top of build directory
+- Copy H5Tinit.c & H5lib_settings.c into top of build directory & _shared_ directory
 
 - Edit build.cmake
   - src\CMakeFiles\hdf5-shared.dir\build.make
