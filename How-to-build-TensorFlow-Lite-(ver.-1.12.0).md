@@ -4,7 +4,11 @@
 
   - https://github.com/tensorflow/tensorflow/archive/v1.12.0.tar.gz
 
-- Edit _tensorflow/contrib/lite/tools/make/Makefile_ to remove "-lz"
+- Edit _Makefile_ in _tensorflow/contrib/lite/tools/make_
+  - INCLUDES: remove "-I$(OBJDIR)"
+  - INCLUDES: remove "-I/usr/local/include"
+  - LIBS: remove "-lz"
+  - LDOPTS: remove "-L/usr/local/lib"
 
 - Build
 ```bash
