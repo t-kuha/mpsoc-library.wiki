@@ -35,7 +35,7 @@
 #### Build
 - Be sure to source Petalinux's setting.sh
 
-  ```bash
+  ```shell-session
   $ PATH=<Path to protoc for host>/bin:${PATH} make -j`nproc`
   $ make distribute
   ```
