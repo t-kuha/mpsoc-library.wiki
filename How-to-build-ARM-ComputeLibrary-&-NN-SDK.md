@@ -9,7 +9,7 @@
 
 ## Build ARM ComputeLibrary
 
-```bash
+```shell-session
 $ scons -j`nproc` extra_cxx_flags="-fPIC" \ 
 benchmark_tests=1 validation_tests=1 \
 neon=1 opencl=0 arch=arm64-v8a debug=0 
@@ -25,7 +25,7 @@ neon=1 opencl=0 arch=arm64-v8a debug=0
 
   - boost
   
-  ```bash
+  ```shell-session
   $ ./bjam install toolset=gcc-arm64 --prefix=`pwd`/_install -j`nproc` \
   link=static cxxflags=-fPIC  \
   --with-filesystem --with-test --with-log --with-program_options --with-thread
@@ -33,7 +33,7 @@ neon=1 opencl=0 arch=arm64-v8a debug=0
   
   - flaltbuffers
   
-  ```bash
+  ```shell-session
   $ cmake .. -G"Unix Makefiles" \
   -DCMAKE_TOOLCHAIN_FILE=toolchain_mpsoc.make \
   -DCMAKE_INSTALL_PREFIX=_install -DCMAKE_BUILD_TYPE=Release \
@@ -44,7 +44,7 @@ neon=1 opencl=0 arch=arm64-v8a debug=0
 
 - NN SDK
 
-```bash
+```shell-session
 $ cmake .. -G"Unix Makefiles" \
 -DCMAKE_TOOLCHAIN_FILE=toolchain_mpsoc.make \
 -DCMAKE_INSTALL_PREFIX=_install \
