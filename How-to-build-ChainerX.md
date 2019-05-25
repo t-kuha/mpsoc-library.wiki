@@ -16,5 +16,5 @@ $ cmake .. -G"Unix Makefiles" \
 -DCMAKE_INSTALL_PREFIX=_install -DCMAKE_BUILD_TYPE=Release \
 -DCMAKE_CXX_FLAGS_RELEASE="-O3"
 
-$ make -j`nproc` install
+$ make -j$(nproc) install
 ```
