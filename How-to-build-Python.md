@@ -24,7 +24,9 @@ $ mv _ubuntu ..
 
 ```shell-session
 $ export PATH=$(dirname $(pwd))/_ubuntu/bin/:${PATH}
-$ ./configure  --build=aarch64 --host=aarch64-linux-gnu --disable-ipv6 --enable-shared --enable-op
-timizations --prefix=$(pwd)/_mpsoc  ac_cv_file__dev_ptmx=yes ac_cv_file__dev_ptc=no
+$ ./configure \
+--build=aarch64 --host=aarch64-linux-gnu \
+--disable-ipv6 --enable-shared --enable-optimizations \
+--prefix=$(pwd)/_mpsoc  ac_cv_file__dev_ptmx=yes ac_cv_file__dev_ptc=no
 $ make -j$(nproc) install
 ```
