@@ -49,3 +49,37 @@ $ /usr/local/bin/cmake ${CAFFE2_ROOT} \
 -DBUILD_ATEN_MOBILE=1
 $ /usr/local/bin/cmake --build . --target install -- -j$(nproc)
 ```
+
+***
+
+## [WIP] libtorch
+
+```shell-session
+$ export SRC_ROOT=$(dirname $(pwd))
+$ /usr/local/bin/cmake \
+${SRC_ROOT} -G"Unix Makefiles" \
+-DCMAKE_BUILD_TYPE=Release \
+-DCMAKE_INSTALL_PREFIX=$(pwd)/_install \
+-DCMAKE_TOOLCHAIN_FILE=../../toolchain-mpsoc.make \
+-DCAFFE2_CUSTOM_PROTOC_EXECUTABLE=${SRC_ROOT}/build_host_protoc/bin/protoc \
+-DBUILDING_WITH_TORCH_LIBS=ON \
+-DBUILD_BINARY=False \
+-DBUILD_PYTHON=False \
+-DBUILD_CAFFE2_OPS=True \
+-DBUILD_SHARED_LIBS=ON \
+-DBUILD_TORCH=ON \
+-DUSE_CUDA=False \
+-DUSE_DISTRIBUTED=True \
+-DUSE_FBGEMM=True \
+-DUSE_FFMPEG=False \
+-DUSE_LEVELDB=False \
+-DUSE_LMDB=False \
+-DUSE_MKLDNN=True \
+-DUSE_NCCL=False \
+-DUSE_NNPACK=True \
+-DUSE_NUMPY=True \
+-DUSE_OPENCV=False \
+-DUSE_QNNPACK=True \
+-DUSE_ROCM=False \
+-DBUILD_ATEN_MOBILE=1
+```
