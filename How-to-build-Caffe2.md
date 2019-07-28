@@ -46,8 +46,8 @@ $ make -j`nproc`
 export PATH=`pwd`/build_host_protoc/bin:${PATH}
 
 # Set path to OpenBLAS installation path
-$ export OpenBLAS=< root pf mpsoc-library >/dl-framework/caffe-dependency/
-$ export OpenBLAS_HOME=< root pf mpsoc-library >/dl-framework/caffe-dependency/include/openblas
+$ export OpenBLAS=< root of mpsoc-library >/dl-framework/caffe-dependency/
+$ export OpenBLAS_HOME=< root of mpsoc-library >/dl-framework/caffe-dependency/include/openblas
 
 # Create output directory
 # This directory does not have to be in root of PyTorch source
@@ -57,11 +57,11 @@ $ cd _caffe2
 # Configuration
 $ cmake ../caffe2 -G"Unix Makefiles" -DCMAKE_TOOLCHAIN_FILE=toolchain.make \
 -DCMAKE_INSTALL_PREFIX=_install -DCMAKE_BUILD_TYPE=Release \
--DCMAKE_PREFIX_PATH=< root pf mpsoc-library >/dl-framework/caffe-dependency \
+-DCMAKE_PREFIX_PATH=< root of mpsoc-library >/dl-framework/caffe-dependency \
 -DCMAKE_CROSSCOMPILING=1 \
 -DCAFFE2_CUSTOM_PROTOC_EXECUTABLE=`pwd`/../build_host_protoc/bin/protoc \
--Dglog_DIR=< root pf mpsoc-library >/dl-framework/caffe-dependency \
--Dgflags_DIR=< root pf mpsoc-library >/dl-framework/caffe-dependency \
+-Dglog_DIR=< root of mpsoc-library >/dl-framework/caffe-dependency \
+-Dgflags_DIR=< root of mpsoc-library >/dl-framework/caffe-dependency \
 -DBLAS=OpenBLAS -DWITH_BLAS=open \
 -DBUILD_PYTHON=OFF -DUSE_CUDA=OFF -DUSE_METAL=OFF -DUSE_MPI=OFF \
 -DUSE_NCCL=OFF -DUSE_NUMA=OFF -DUSE_MOBILE_OPENGL=OFF \
