@@ -69,9 +69,9 @@ $ /usr/local/bin/cmake ${CAFFE2_ROOT} \
 -DBUILD_SHARED_LIBS=ON \
 -DBUILD_PYTHON=OFF \
 -DCMAKE_PREFIX_PATH=${DEPEND_DIR}/dl-framework/caffe-dependency \
--DCMAKE_CXX_FLAGS="-L${DEPEND_DIR}/dl-framework/caffe-dependency/lib" \
+-DCMAKE_CXX_FLAGS="-L${DEPEND_DIR}/dl-framework/caffe-dependency/lib -L${DEPEND_DIR}/imaging/ffmpeg/lib -llmdb -lleveldb -lsnappy -lopencv_core -lopencv_highgui -lopencv_imgcodecs -lopencv_imgproc -lopencv_video -lavcodec -lavfilter -lavformat -lavutil -lswresample -lswscale" \
 -DUSE_FFMPEG=ON \
--D_FFMPEG_AVCODEC_INCLUDE_DIRS=/${DEPEND_DIR}/imaging/ffmpeg/include \
+-D_FFMPEG_AVCODEC_INCLUDE_DIRS=${DEPEND_DIR}/imaging/ffmpeg/include \
 -D_FFMPEG_AVCODEC_LIBRARY_DIRS=${DEPEND_DIR}/imaging/ffmpeg/lib \
 -D_FFMPEG_AVFORMAT_LIBRARY_DIRS=${DEPEND_DIR}/imaging/ffmpeg/lib \
 -D_FFMPEG_AVUTIL_LIBRARY_DIRS=${DEPEND_DIR}/imaging/ffmpeg/lib \
