@@ -25,7 +25,7 @@ $ mkdir _mpsoc
 $ cd _mpsoc/
 $ ../scripts/build_host_protoc.sh
 ```
-- Build Caffe2
+- Build Caffe2 - minimal
 
 ```shell-session
 $ export CAFFE2_ROOT=$(dirname $(pwd))
