@@ -87,7 +87,8 @@ $ /usr/local/bin/cmake ${CAFFE2_ROOT} \
 -DUSE_NCCL=OFF \
 -DUSE_NUMA=OFF \
 -DUSE_OPENMP=OFF \
--DBUILD_ATEN_MOBILE=1
+-DBUILD_ATEN_MOBILE=1 \
+-DHAVE_STD_REGEX=True
 $ /usr/local/bin/cmake --build . --target install -- -j$(nproc)
 ```
 
