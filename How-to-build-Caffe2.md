@@ -1,4 +1,4 @@
-- Environment
+## Environment
   - Host: Ubuntu 16.04 (x64)
   - CMake: 3.13.4
   - Caffe2: Pytorch 1.1.0
@@ -34,7 +34,7 @@ $ /usr/local/bin/cmake ${CAFFE2_ROOT} \
 -DCMAKE_INSTALL_PREFIX=$(pwd)/_install \
 -DCMAKE_BUILD_TYPE=Release \
 -DCAFFE2_CUSTOM_PROTOC_EXECUTABLE=${CAFFE2_ROOT}/build_host_protoc/bin/protoc \
--DCMAKE_TOOLCHAIN_FILE=../toolchain-mpsoc.make \
+-DCMAKE_TOOLCHAIN_FILE=toolchain.make \
 -DBUILD_TEST=OFF \
 -DBUILD_BINARY=ON \
 -DBUILD_SHARED_LIBS=ON \
@@ -45,6 +45,47 @@ $ /usr/local/bin/cmake ${CAFFE2_ROOT} \
 -DUSE_LMDB=OFF \
 -DUSE_LEVELDB=OFF \
 -DUSE_MPI=OFF \
+-DUSE_OPENMP=OFF \
+-DBUILD_ATEN_MOBILE=1
+$ /usr/local/bin/cmake --build . --target install -- -j$(nproc)
+```
+
+- Build Caffe2 - (almost) maximal
+
+```shell-session
+# Get dependency files
+$ git clone -b 2018.3 https://github.com/t-kuha/mpsoc-library.git 
+$ export DEPEND_DIR=$(pwd)/mpsoc-library 
+
+$ export CAFFE2_ROOT=$(dirname $(pwd))
+$ /usr/local/bin/cmake ${CAFFE2_ROOT} \
+-G"Unix Makefiles" \
+-DCMAKE_INSTALL_PREFIX=$(pwd)/_install \
+-DCMAKE_BUILD_TYPE=Release \
+-DCAFFE2_CUSTOM_PROTOC_EXECUTABLE=${CAFFE2_ROOT}/build_host_protoc/bin/protoc \
+-DCMAKE_TOOLCHAIN_FILE=toolchain.make \
+-DBUILD_TEST=ON \
+-DBUILD_BINARY=ON \
+-DBUILD_SHARED_LIBS=ON \
+-DBUILD_PYTHON=OFF \
+-DCMAKE_PREFIX_PATH=${DEPEND_DIR}/dl-framework/caffe-dependency \
+-DCMAKE_CXX_FLAGS="-L${DEPEND_DIR}/dl-framework/caffe-dependency/lib" \
+-DUSE_FFMPEG=ON \
+-D_FFMPEG_AVCODEC_INCLUDE_DIRS=/${DEPEND_DIR}/imaging/ffmpeg/include \
+-D_FFMPEG_AVCODEC_LIBRARY_DIRS=${DEPEND_DIR}/imaging/ffmpeg/lib \
+-D_FFMPEG_AVFORMAT_LIBRARY_DIRS=${DEPEND_DIR}/imaging/ffmpeg/lib \
+-D_FFMPEG_AVUTIL_LIBRARY_DIRS=${DEPEND_DIR}/imaging/ffmpeg/lib \
+-D_FFMPEG_SWSCALE_LIBRARY_DIRS=${DEPEND_DIR}/imaging/ffmpeg/lib \
+-DUSE_GFLAGS=ON \
+-DUSE_GLOG=ON \
+-DUSE_OPENCV=ON \
+-DUSE_LMDB=ON \
+-DUSE_LEVELDB=ON \
+-DUSE_CUDA=OFF \
+-DUSE_MPI=OFF \
+-DUSE_METAL=OFF \
+-DUSE_NCCL=OFF \
+-DUSE_NUMA=OFF \
 -DUSE_OPENMP=OFF \
 -DBUILD_ATEN_MOBILE=1
 $ /usr/local/bin/cmake --build . --target install -- -j$(nproc)
