@@ -6,7 +6,9 @@
 
 ***
 
-## Get source & checkout ver. 1.1.0
+## Preparation
+
+- Get source & checkout ver. 1.1.0
 
 ```shell-session
 $ git clone --recursive https://github.com/pytorch/pytorch
@@ -16,8 +18,6 @@ $ git submodule sync
 $ git submodule update --init --recursive
 ```
 
-## Build
-
 - Build protobuf compiler for host
 
 ```shell-session
@@ -25,6 +25,11 @@ $ mkdir _mpsoc
 $ cd _mpsoc/
 $ ../scripts/build_host_protoc.sh
 ```
+
+***
+
+## Build - without ATen
+
 - Build Caffe2 - minimal
 
 ```shell-session
