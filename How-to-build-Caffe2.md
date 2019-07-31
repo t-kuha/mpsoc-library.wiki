@@ -1,6 +1,6 @@
 ## Environment
   - Host: Ubuntu 16.04 (x64)
-  - CMake: 3.13.4
+  - CMake: 3.13.3
   - Caffe2: Pytorch 1.1.0
   - PetaLinux: 2018.3
 
@@ -34,7 +34,7 @@ $ ../scripts/build_host_protoc.sh
 
 ```shell-session
 $ export CAFFE2_ROOT=$(dirname $(pwd))
-$ /usr/local/bin/cmake ${CAFFE2_ROOT} \
+$ cmake ${CAFFE2_ROOT} \
 -G"Unix Makefiles" \
 -DCMAKE_INSTALL_PREFIX=$(pwd)/_install \
 -DCMAKE_BUILD_TYPE=Release \
@@ -63,7 +63,7 @@ $ git clone -b 2018.3 https://github.com/t-kuha/mpsoc-library.git
 $ export DEPEND_DIR=$(pwd)/mpsoc-library 
 
 $ export CAFFE2_ROOT=$(dirname $(pwd))
-$ /usr/local/bin/cmake ${CAFFE2_ROOT} \
+$ cmake ${CAFFE2_ROOT} \
 -G"Unix Makefiles" \
 -DCMAKE_INSTALL_PREFIX=$(pwd)/_install \
 -DCMAKE_BUILD_TYPE=Release \
@@ -99,34 +99,56 @@ $ /usr/local/bin/cmake --build . --target install -- -j$(nproc)
 
 ***
 
-## [WIP] libtorch
+## libtorch
+
+- Build sleef
 
 ```shell-session
-$ export SRC_ROOT=$(dirname $(pwd))
-$ /usr/local/bin/cmake \
-${SRC_ROOT} -G"Unix Makefiles" \
--DCMAKE_BUILD_TYPE=Release \
+$ cd third_party/sleef
+$ mkdir build
+$ cd build/
+
+$ cmake .. -G"Unix Makefiles" -DCMAKE_BUILD_TYPE=Release
+$ /usr/local/bin/cmake --build . -- -j$(nproc)
+```
+
+- Build libtorch (along with caffe2)
+
+```shell-session
+$ export CAFFE2_ROOT=$(dirname $(pwd))
+$ cmake ${CAFFE2_ROOT} \
+-G"Ninja" \
 -DCMAKE_INSTALL_PREFIX=$(pwd)/_install \
--DCMAKE_TOOLCHAIN_FILE=../../toolchain-mpsoc.make \
--DCAFFE2_CUSTOM_PROTOC_EXECUTABLE=${SRC_ROOT}/build_host_protoc/bin/protoc \
+-DCMAKE_BUILD_TYPE=Release \
+-DCAFFE2_CUSTOM_PROTOC_EXECUTABLE=${CAFFE2_ROOT}/build_host_protoc/bin/protoc \
+-DCMAKE_TOOLCHAIN_FILE=toolchain.make \
+-DCMAKE_PREFIX_PATH=${DEPEND_DIR}/dl-framework/caffe-dependency \
+-DCMAKE_CXX_FLAGS="-L${DEPEND_DIR}/dl-framework/caffe-dependency/lib -L${DEPEND_DIR}/imaging/ffmpeg/lib -llmdb -lleveldb -lsnappy -lopencv_core -lopencv_highgui -lopencv_imgcodecs -lopencv_imgproc -lopencv_video -lopencv_videoio -lavcodec -lavfilter -lavformat -lavutil -lswresample -lswscale" \
 -DBUILDING_WITH_TORCH_LIBS=ON \
--DBUILD_BINARY=False \
--DBUILD_PYTHON=False \
--DBUILD_CAFFE2_OPS=True \
--DBUILD_SHARED_LIBS=ON \
 -DBUILD_TORCH=ON \
--DUSE_CUDA=False \
--DUSE_DISTRIBUTED=True \
--DUSE_FBGEMM=True \
--DUSE_FFMPEG=False \
--DUSE_LEVELDB=False \
--DUSE_LMDB=False \
--DUSE_MKLDNN=True \
--DUSE_NCCL=False \
--DUSE_NNPACK=True \
--DUSE_NUMPY=True \
--DUSE_OPENCV=False \
--DUSE_QNNPACK=True \
--DUSE_ROCM=False \
--DBUILD_ATEN_MOBILE=1
+-DBUILD_TEST=ON \
+-DBUILD_BINARY=ON \
+-DBUILD_SHARED_LIBS=ON \
+-DBUILD_PYTHON=OFF \
+-DUSE_CUDA=OFF \
+-DUSE_FFMPEG=ON \
+-DUSE_GFLAGS=ON \
+-DUSE_GLOG=ON \
+-DUSE_OPENCV=ON \
+-DUSE_LMDB=ON \
+-DUSE_LEVELDB=ON \
+-DUSE_MPI=OFF \
+-DUSE_NCCL=OFF \
+-DUSE_NUMA=OFF \
+-DUSE_OPENMP=OFF \
+-DUSE_MKLDNN=OFF \
+-DBUILD_ATEN_ONLY=OFF \
+-D_FFMPEG_AVCODEC_INCLUDE_DIRS=${DEPEND_DIR}/imaging/ffmpeg/include \
+-D_FFMPEG_AVCODEC_LIBRARY_DIRS=${DEPEND_DIR}/imaging/ffmpeg/lib \
+-D_FFMPEG_AVFORMAT_LIBRARY_DIRS=${DEPEND_DIR}/imaging/ffmpeg/lib \
+-D_FFMPEG_AVUTIL_LIBRARY_DIRS=${DEPEND_DIR}/imaging/ffmpeg/lib \
+-D_FFMPEG_SWSCALE_LIBRARY_DIRS=${DEPEND_DIR}/imaging/ffmpeg/lib \
+-C ~/TryRunResults.cmake \
+-DPYTHON_EXECUTABLE=$(which python) \
+-DNATIVE_BUILD_DIR=${CAFFE2_ROOT}/third_party/sleef/build
 ```
