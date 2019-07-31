@@ -115,6 +115,10 @@ $ /usr/local/bin/cmake --build . -- -j$(nproc)
 - Build libtorch (along with caffe2)
 
 ```shell-session
+# Get dependency files
+$ git clone -b 2018.3 https://github.com/t-kuha/mpsoc-library.git 
+$ export DEPEND_DIR=$(pwd)/mpsoc-library 
+
 $ export CAFFE2_ROOT=$(dirname $(pwd))
 $ cmake ${CAFFE2_ROOT} \
 -G"Ninja" \
@@ -151,4 +155,6 @@ $ cmake ${CAFFE2_ROOT} \
 -C ~/TryRunResults.cmake \
 -DPYTHON_EXECUTABLE=$(which python) \
 -DNATIVE_BUILD_DIR=${CAFFE2_ROOT}/third_party/sleef/build
+
+$ /usr/local/bin/cmake --build . --target install -- -j$(nproc)
 ```
