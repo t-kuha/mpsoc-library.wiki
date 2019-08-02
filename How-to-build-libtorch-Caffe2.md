@@ -119,6 +119,10 @@ $ /usr/local/bin/cmake --build . -- -j$(nproc)
 $ git clone -b 2018.3 https://github.com/t-kuha/mpsoc-library.git 
 $ export DEPEND_DIR=$(pwd)/mpsoc-library 
 
+# In order for CMake to detect OpenBLAS
+$ export OpenBLAS_HOME=${DEPEND_DIR}/dl-framework/caffe-dependency/include/openblas
+$ export OpenBLAS=${DEPEND_DIR}/dl-framework/caffe-dependency
+
 $ export CAFFE2_ROOT=$(dirname $(pwd))
 $ cmake ${CAFFE2_ROOT} \
 -G"Ninja" \
