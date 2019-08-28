@@ -7,7 +7,7 @@
 ```shell-session
 # Configure
 $ CC=aarch64-linux-gnu-gcc CXX=aarch64-linux-gnu-g++ CC_host=gcc CXX_host=g++ \
-./configure --prefix=`pwd`/_install --cross-compiling --dest-os=linux --dest-cpu=arm64
+./configure --prefix=$(pwd)/_install --cross-compiling --dest-os=linux --dest-cpu=arm64
 
 # Build & install
 $ CC=aarch64-linux-gnu-gcc CXX=aarch64-linux-gnu-g++ CC_host=gcc CXX_host=g++ \
