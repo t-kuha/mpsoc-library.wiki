@@ -1,4 +1,4 @@
-# Hot to build DART
+# How to build DART
 
 ## Environment
 
