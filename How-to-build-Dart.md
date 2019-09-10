@@ -1,4 +1,4 @@
-# Build DART
+# Hot to build DART
 
 ## Environment
 
@@ -11,65 +11,32 @@
 
 - Install necessary packages
 
-```bash
+```shell-session
 $ sudo apt-get install g++-multilib git python curl re2c
 ```
 
 - Get tools
 
-- LLVM (v7.0.1)
-  - Get prebuilt binary from [http://releases.llvm.org/](http://releases.llvm.org/)
-  - Extract & put in /usr/local
+```shell-session
+$ wget https://chrome-infra-packages.appspot.com/dl/gn/gn/linux-amd64/+/latest -O gn.zip
+$ wget https://github.com/ninja-build/ninja/releases/download/v1.9.0/ninja-linux.zip
+$ wget https://github.com/llvm/llvm-project/releases/download/llvmorg-8.0.1/clang+llvm-8.0.1-x86_64-linux-gnu-ubuntu-14.04.tar.xz
 
-  ```bash
-  $ wget http://releases.llvm.org/7.0.1/clang+llvm-7.0.1-x86_64-linux-gnu-ubuntu-16.04.tar.xz
-  $ tar xf clang+llvm-7.0.1-x86_64-linux-gnu-ubuntu-16.04.tar.xz
-  $ sudo cp -R clang+llvm-7.0.1-x86_64-linux-gnu-ubuntu-16.04/* /usr/local/
-  ```
+$ mkdir -p _tools/bin
 
-- ninja (v1.9.0)
+$ unzip gn.zip -d _tools/bin/
+$ unzip ninja-linux.zip -d _tools/bin/
+$ tar xf clang+llvm-8.0.1-x86_64-linux-gnu-ubuntu-14.04.tar.xz
+$ cp -r clang+llvm-8.0.1-x86_64-linux-gnu-ubuntu-14.04/* _tools/
 
-  ```bash
-  # Prebuilt binary
-  $ wget https://github.com/ninja-build/ninja/releases/download/v1.9.0/ninja-linux.zip
-  $ unzip ninja-linux.zip
-  $ chmod +x ninja
-  $ sudo mv ninja /usr/local/bin/
+$ git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git _tools/depot_tools
 
-  # or from source:
-  $ wget https://github.com/ninja-build/ninja/archive/v1.9.0.tar.gz
-  $ tar xf v1.9.0.tar.gz
-  $ cd ninja-1.9.0/
-  $ ./configure.py --bootstrap
-  $ sudo cp -R ninja /usr/local/bin/
-  ```
-
-- gn
-
-  - From source
-
-  ```bash
-  $ git clone https://gn.googlesource.com/gn
-  $ cd gn
-  $ python build/gen.py
-  # May need to be root
-  $ ninja -C out
-  # Optional: run tests
-  $ out/gn_unittests
-  ```
-
-  - Or get prebuilt binary from [https://gn.googlesource.com/gn/](https://gn.googlesource.com/gn/)
-
-- Depot tool: get & set path to it
-
-  ```bash
-  $ git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
-  $ export PATH="$PATH:$PWD/depot_tools"
-  ```
+$ export PATH=$(pwd)/_tools/bin:$(pwd)/_tools/depot_tools:${PATH}
+```
 
 ***
 
-## Get source
+## Get DART source
 
 ```bash
 $ mkdir dart-sdk
@@ -90,15 +57,6 @@ $ ./tools/build.py -m release -a arm64 create_sdk
 ```
 
 - Final product is _out/ReleaseXARM64/dart_
-
-***
-
-## Run
-
-```bash
-$ ./dart hello-world.dart
-The number is 42.
-```
 
 ***
 
