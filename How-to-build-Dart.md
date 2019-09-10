@@ -1,5 +1,3 @@
-# How to build DART
-
 ## Environment
 
 - Ubuntu 16.04
