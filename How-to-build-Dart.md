@@ -42,10 +42,6 @@ $ export PATH=$(pwd)/_tools/bin:$(pwd)/_tools/depot_tools:${PATH}
 $ mkdir dart-sdk
 $ cd dart-sdk
 $ fetch dart
-
-# Get v2.2.0
-$ cd sdk
-$ git checkout 2.2.0
 ```
 
 ***
@@ -53,6 +49,7 @@ $ git checkout 2.2.0
 ## Build
 
 ```bash
+$ cd sdk
 $ ./tools/build.py -m release -a arm64 create_sdk
 ```
 
