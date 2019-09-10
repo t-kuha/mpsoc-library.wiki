@@ -50,7 +50,13 @@ $ fetch dart
 
 ```shell-session
 $ cd sdk
+
+# SDK
 $ ./tools/build.py -m release -a arm64 create_sdk
+
+# AOT compiler
+$ ./tools/build.py -m release -a arm64 copy_gen_kernel_snapshot copy_dart2aot
+$ ./tools/build.py -m release -a arm64 copy_gen_snapshot copy_dartaotruntime
 ```
 
 - Final product is in _out/ReleaseXARM64/dart-sdk_
