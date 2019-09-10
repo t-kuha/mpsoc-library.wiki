@@ -53,7 +53,7 @@ $ cd sdk
 $ ./tools/build.py -m release -a arm64 create_sdk
 ```
 
-- Final product is _out/ReleaseXARM64/dart_
+- Final product is in _out/ReleaseXARM64/dart-sdk_
 
 ***
 
