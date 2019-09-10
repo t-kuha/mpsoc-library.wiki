@@ -38,7 +38,7 @@ $ export PATH=$(pwd)/_tools/bin:$(pwd)/_tools/depot_tools:${PATH}
 
 ## Get DART source
 
-```bash
+```shell-session
 $ mkdir dart-sdk
 $ cd dart-sdk
 $ fetch dart
@@ -48,7 +48,7 @@ $ fetch dart
 
 ## Build
 
-```bash
+```shell-session
 $ cd sdk
 $ ./tools/build.py -m release -a arm64 create_sdk
 ```
