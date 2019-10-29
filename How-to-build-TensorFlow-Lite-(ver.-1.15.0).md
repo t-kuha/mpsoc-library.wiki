@@ -2,7 +2,7 @@
 
 - Download & untar source code
 
-  - https://github.com/tensorflow/tensorflow/archive/v1.12.0.tar.gz
+  - https://github.com/tensorflow/tensorflow/archive/v1.15.0.tar.gz
 
 - Edit _Makefile_ in _tensorflow/lite/tools/make_
   - INCLUDES: remove "-I$(OBJDIR)"
