@@ -1,21 +1,30 @@
 ## Environment
   - Host: Ubuntu 16.04 (x64)
   - CMake: 3.13.3
-  - Caffe2: Pytorch 1.1.0
+  - Pytorch 1.4.0
   - PetaLinux: 2018.3
 
 ***
 
 ## Preparation
 
-- Get source & checkout ver. 1.1.0
+- Get source & checkout ver. 1.4.0
 
 ```shell-session
 $ git clone --recursive https://github.com/pytorch/pytorch
 $ cd pytorch/
-$ git checkout v1.1.0
+$ git checkout v1.4.0
 $ git submodule sync
 $ git submodule update --init --recursive
+```
+
+- Build sleef for host
+
+```shell-session
+$ cd third_party/sleef
+$ mkdir build && cd build
+$ /usr/local/bin/cmake .. -G"Unix Makefiles"
+$ /usr/local/bin/cmake --build . --target install -- -j$(nproc)
 ```
 
 - Build protobuf compiler for host
@@ -25,6 +34,8 @@ $ mkdir _mpsoc
 $ cd _mpsoc/
 $ ../scripts/build_host_protoc.sh
 ```
+
+
 
 ***
 
