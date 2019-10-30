@@ -1,12 +1,15 @@
 ## Environment
   - Host: Ubuntu 16.04 (x64)
   - CMake: 3.13.3
-  - Pytorch 1.3.0
   - PetaLinux: 2018.3
+  - libtorch: PyTorch 1.3.0
+  - tochvision: 0.4.0
 
 ***
 
-## Preparation
+## libtorch
+
+### Preparation
 
 - Get source & checkout ver. 1.4.0
 
@@ -18,7 +21,7 @@ $ git submodule sync
 $ git submodule update --init --recursive
 ```
 
-## Build 
+### Build 
 
 - First, build sleef
 
@@ -95,4 +98,32 @@ $ /usr/local/bin/cmake ${CAFFE2_ROOT} -G"Unix Makefiles" \
 -lavformat -lavutil -lswresample -lswscale -lzmq -lrocksdb"
 
 $ /usr/local/bin/cmake --build . --target install -- -j$(nproc)
+```
+
+***
+
+## torchvision
+
+### Preparation
+
+```shell-session
+$ wget https://github.com/pytorch/vision/archive/v0.4.0.tar.gz
+$ tar xf v0.4.0.tar.gz
+
+$ cd vision-0.4.0/
+$ mkdir _mpsoc
+$ cd _mpsoc
+```
+
+### Build
+
+```shell-session
+$ /usr/local/bin/cmake .. -G"Unix Makefiles" \
+-DCMAKE_INSTALL_PREFIX=$(pwd)/_install \
+-DCMAKE_BUILD_TYPE=Release \
+-DCMAKE_TOOLCHAIN_FILE=toolchain.make \
+-DTorch_DIR=${DEPEND_DIR}/dl-framework/libtorch/share/cmake/Torch \
+-DCMAKE_PREFIX_PATH=${DEPEND_DIR}/dl-framework/caffe-dependency 
+
+$ /usr/local/bin/cmake --build . --config Release --target install -- -j$(nproc)
 ```
