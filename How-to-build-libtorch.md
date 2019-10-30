@@ -1,7 +1,7 @@
 ## Environment
   - Host: Ubuntu 16.04 (x64)
   - CMake: 3.13.3
-  - Pytorch 1.4.0
+  - Pytorch 1.3.0
   - PetaLinux: 2018.3
 
 ***
