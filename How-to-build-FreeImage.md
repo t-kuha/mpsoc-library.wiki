@@ -1,13 +1,13 @@
 - Get source
 
-```bash
+```shell-session
 $ wget http://downloads.sourceforge.net/freeimage/FreeImage3180.zip
 $ unzip FreeImage3180.zip
 ```
 
 - Build
 
-```bash
+```shell-session
 $ cd FreeImage
 
 # Build
