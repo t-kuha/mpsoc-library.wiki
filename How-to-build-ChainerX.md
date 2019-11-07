@@ -1,20 +1,20 @@
-- Get source from: [https://github.com/chainer/chainer/archive/v6.0.0.tar.gz](https://github.com/chainer/chainer/archive/v6.0.0.tar.gz)
+- Get source from: [https://github.com/chainer/chainer/archive/v6.5.0.tar.gz](https://github.com/chainer/chainer/archive/v6.5.0.tar.gz)
 
-```bash
-$ tar xf v6.0.0.tar.gz
-$ cd chainer-6.0.0/chainerx_cc
+```shell-session
+$ tar xf v6.5.0.tar.gz
+$ cd chainer-6.5.0/chainerx_cc
 
-$ mkdir _build
-$ cd _build
+$ mkdir _mpsoc
+$ cd _mpsoc/
 ```
 
 - Build:
 
-```bash
+```shell-session
 $ cmake .. -G"Unix Makefiles" \
 -DCMAKE_TOOLCHAIN_FILE=toolchain.make \
 -DCMAKE_INSTALL_PREFIX=_install -DCMAKE_BUILD_TYPE=Release \
 -DCMAKE_CXX_FLAGS_RELEASE="-O3"
 
-$ make -j$(nproc) install
+$ cmake --build . --config Release --target install -- -j$(nproc)
 ```
