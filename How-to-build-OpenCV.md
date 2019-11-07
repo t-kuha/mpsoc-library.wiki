@@ -2,13 +2,22 @@
 
 - Build (Basic)
 
-```bash
+```shell-session
+# Untar source
+$ tar xf 4.1.2.tar.gz 
+
+$ cd opencv-4.1.2/
+$ mkdir _mpsoc
+$ cd _mpsoc/
+
 # Configuration
-cmake .. -G"Unix Makefiles" -DCMAKE_TOOLCHAIN_FILE=toolchain.make \
+$ cmake .. -G"Unix Makefiles" -DCMAKE_TOOLCHAIN_FILE=toolchain.make \
 -DCMAKE_BUILD_TYPE=Release -DBUILD_PERF_TESTS=OFF -DBUILD_TESTS=OFF \
--DBUILD_ZLIB=ON  -DZLIB_INCLUDE_DIR=<OpenCV source root>/3rdparty/zlib \
+-DBUILD_ZLIB=ON -DZLIB_INCLUDE_DIR=../3rdparty/zlib \
 -DCMAKE_INSTALL_PREFIX=$(pwd)/_install
 
 # Build & install
-make -j$(nproc) install
+$ cmake --build . --config Release --target install -- -j$(nproc)
+# or...
+$ make -j$(nproc) install
 ```
