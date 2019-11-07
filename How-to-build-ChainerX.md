@@ -14,7 +14,8 @@ $ cd _mpsoc/
 $ cmake .. -G"Unix Makefiles" \
 -DCMAKE_TOOLCHAIN_FILE=toolchain.make \
 -DCMAKE_INSTALL_PREFIX=_install -DCMAKE_BUILD_TYPE=Release \
--DCMAKE_CXX_FLAGS_RELEASE="-O3"
+-DCMAKE_CXX_FLAGS_RELEASE="-O3" \
+-DTHREADS_PTHREAD_ARG=2
 
 $ cmake --build . --config Release --target install -- -j$(nproc)
 ```
