@@ -1,19 +1,19 @@
 - Get source from: [https://www.ffmpeg.org/download.html#releases](https://www.ffmpeg.org/download.html#releases)
 
-```bash
+```shell-session
 $ tar xf ffmpeg-*.tar.xz
 ```
 
 - Build
 
-```bash
-$ cd ffmpeg-4.0.3
+```shell-session
+$ cd ffmpeg-4.2.1
 
 # Configuration
 $ ./configure --cross-prefix=aarch64-linux-gnu- \
---arch=${ARCH} --target-os=linux --enable-shared --enable-pic \
---prefix=<Destination>
+--arch=aarch64 --target-os=linux --enable-shared --enable-pic \
+--prefix=$(pwd)/_install
 
 # Build & install
-make -j`nproc` install
+$ make -j$(nproc) install
 ```
