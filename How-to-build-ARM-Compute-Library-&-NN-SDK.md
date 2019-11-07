@@ -1,16 +1,28 @@
 ## Environment
 
-- Ubuntu 16.04
-- ARM ComputeLibrary v18.11
+- ARM ComputeLibrary v19.08
 - ARM NN SDK v18.11
 - Boost: v1.64
+- Toolchain: Vitis 2019.2
 
 ***
 
-## Build ARM ComputeLibrary
+## Get SCons
+
+```
+$ wget http://prdownloads.sourceforge.net/scons/scons-3.1.1.tar.gz
+$ cd scons-3.1.1/
+$ sudo python setup.py install
+```
+
+***
+
+## Build ARM Compute Library
+
+- Use ARM NEON instruction
 
 ```shell-session
-$ scons -j`nproc` extra_cxx_flags="-fPIC" \ 
+$ scons -j$(nproc) extra_cxx_flags="-fPIC" \
 benchmark_tests=1 validation_tests=1 \
 neon=1 opencl=0 arch=arm64-v8a debug=0 
 ```
