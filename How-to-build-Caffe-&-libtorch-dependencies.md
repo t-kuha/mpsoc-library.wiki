@@ -82,7 +82,7 @@ $ cp -R ./out-static/lib*.a <lib output dir>/lib
 - Build
 
 ```bash
-$ make -j`nproc` install
+$ make -j$(nproc) install
 ```
 
 #### OpenBLAS
@@ -121,6 +121,7 @@ $ ./configure ${CONFIGURE_FLAGS}\
 $ make clean
 $ make -j`nproc` install
 ```
+***
 
 ## snappy
 
