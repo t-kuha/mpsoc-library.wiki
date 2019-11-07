@@ -1,6 +1,4 @@
-***
-
-#### Boost
+## Boost
   - Reference: https://stackoverflow.com/questions/29029867/cross-compile-boost-1-57-0-on-ubuntu-for-arm
 
   ```bash
@@ -124,41 +122,63 @@ $ make clean
 $ make -j`nproc` install
 ```
 
-#### snappy
+## snappy
 
-```bash
-$ cmake ..\
-> -G"Unix Makefiles" \
-> -DCMAKE_TOOLCHAIN_FILE=toolchain.make \
-> -DCMAKE_INSTALL_PREFIX=<output dir> \
-> -DCMAKE_BUILD_TYPE=Release \
-> -DBUILD_SHARED_LIBS=ON \
-> -DSNAPPY_BUILD_TESTS=OFF
-$ make -j`nproc` install
-```
-
-#### hdf5
-
-- Configuration
-
-```bash
-$ cmake .. -G"Unix Makefiles" -DCMAKE_TOOLCHAIN_FILE=toolchain.make \
+```shell-session
+$ cmake .. \
+-G"Unix Makefiles" \
+-DCMAKE_TOOLCHAIN_FILE=toolchain.make \
+-DCMAKE_INSTALL_PREFIX=<output dir> \
 -DCMAKE_BUILD_TYPE=Release \
--DBUILD_TESTING=OFF \
--DHDF5_BUILD_TOOLS=OFF \
--DHDF5_BUILD_EXAMPLES=OFF \
--DHDF5_ENABLE_Z_LIB_SUPPORT=OFF \
--DTEST_LFS_WORKS_RUN=1 \
--DH5_PRINTF_LL_TEST_RUN=1
+-DBUILD_SHARED_LIBS=ON \
+-DSNAPPY_BUILD_TESTS=OFF
+$ /usr/local/bin/cmake --build . --config Release --target install -- -j$(nproc)
 ```
 
-- Copy H5Tinit.c & H5lib_settings.c into top of build directory & _shared_ directory
+***
 
-- Edit build.cmake
-  - src\CMakeFiles\hdf5-shared.dir\build.make
-  - src\CMakeFiles\hdf5-static.dir\build.make
+## RocksDB
 
-- Build & install
-```bash
-$ make -j`nproc` install
+```shell-session
+# Get source
+$ wget https://github.com/facebook/rocksdb/archive/v6.4.6.tar.gz
+
+$ tar xf v6.4.6.tar.gz 
+$ cd rocksdb-6.4.6/
+$ mkdir _mpsoc
+$ cd _mpsoc/
+
+# Configure
+$ cmake .. -G"Ninja" \
+-DCMAKE_TOOLCHAIN_FILE=toolchain.make \
+-DCMAKE_BUILD_TYPE=Release \
+-DCMAKE_INSTALL_PREFIX=$(pwd)/_install \
+-DWITH_TESTS=OFF \
+-DWITH_TOOLS=OFF \
+-DWITH_GFLAGS=OFF \
+-DPORTABLE=ON
+
+# Build & install
+$ cmake --build . --config Release --target install -- -j$(nproc)
+```
+
+***
+
+## ZeroMQ
+
+```shell-session
+# Download source
+$ wget https://github.com/zeromq/libzmq/archive/v4.3.2.tar.gz
+
+$ tar xf v4.3.2.tar.gz
+$ cd libzmq-4.3.2/
+$ mkdir _mpsoc
+$ cd _mpsoc
+
+# Build & install
+$ cmake .. -G"Unix Makefiles" \
+-DCMAKE_INSTALL_PREFIX=_install -DCMAKE_TOOLCHAIN_FILE=toolchain.make \
+-DBUILD_STATIC=OFF -DBUILD_TESTS=OFF -DWITH_DOCS=OFF -DWITH_PERF_TOOL=OFF
+
+$ cmake --build . --config Release --target install -- -j$(nproc)
 ```
