@@ -129,25 +129,59 @@ $ cmake .. -G"Unix Makefiles" -DCMAKE_TOOLCHAIN_FILE=toolchain.make \
 -DCMAKE_INSTALL_PREFIX=$(pwd)/_install
 ```
 
-#### protobuf
+***
+
+## OpenCV
+
+```shell-session
+$ mkdir _mpsoc
+$ cd _mpsoc/
+
+# Configuration
+$ cmake .. -G"Unix Makefiles" -DCMAKE_TOOLCHAIN_FILE=toolchain.make \
+-DCMAKE_BUILD_TYPE=Release -DBUILD_PERF_TESTS=OFF -DBUILD_TESTS=OFF \
+-DBUILD_ZLIB=ON -DZLIB_INCLUDE_DIR=../3rdparty/zlib \
+-DCMAKE_INSTALL_PREFIX=$(pwd)/_install
+
+# Exclude unnecessary modules
+$ ccmake .
+
+# Build & install
+$ cmake --build . --config Release --target install -- -j$(nproc)
+```
+
+***
+
+## protobuf
 
 - First, build protoc for host in static linking mode...
 
-```bash
-$ mkdir _protoc_host
-$ ./autogen.sh
-$ ./configure --prefix=<protobuf output for host> --enable-shared=no
-$ make -j`nproc` install
+```shell-session
+$ mkdir _host
+$ cd _host/
+
+$ cmake ../cmake/ \
+-G"Unix Makefiles" \
+-DCMAKE_INSTALL_PREFIX=_install \
+-Dprotobuf_BUILD_TESTS=OFF
+$ cmake --build . --config Release --target install -- -j$(nproc)
 ```
 
 - Then, build for target (64bit ARM CPU)...
 
-```bash
-$ ./configure ${CONFIGURE_FLAGS}\
-> --prefix=<lib output dir> \
-> --with-protoc=<protobuf output for host>/bin/protoc
-$ make clean
-$ make -j`nproc` install
+```shell-session
+$ mkdir _mpsoc
+$ cd _mpsoc/
+
+$ export PATH=$(dirname $(pwd))/_host/_install/bin:${PATH}
+
+$ cmake ../cmake/ \
+-G"Unix Makefiles" \
+-DCMAKE_TOOLCHAIN_FILE=toolchain.make \
+-DCMAKE_INSTALL_PREFIX=_install \
+-Dprotobuf_BUILD_TESTS=OFF \
+-Dprotobuf_BUILD_SHARED_LIBS=ON
+$ cmake --build . --config Release --target install -- -j$(nproc)
 ```
 ***
 
@@ -160,7 +194,7 @@ $ cd _mpsoc/
 $ cmake .. \
 -G"Unix Makefiles" \
 -DCMAKE_TOOLCHAIN_FILE=toolchain.make \
--DCMAKE_INSTALL_PREFIX=<output dir> \
+-DCMAKE_INSTALL_PREFIX=_install \
 -DCMAKE_BUILD_TYPE=Release \
 -DBUILD_SHARED_LIBS=ON \
 -DSNAPPY_BUILD_TESTS=OFF
