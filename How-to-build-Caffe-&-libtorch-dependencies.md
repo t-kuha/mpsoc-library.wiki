@@ -9,17 +9,12 @@
   # with
   #     using gcc : arm64 : aarch64-linux-gnu-g++ ;
   
-  $ ./b2 install \
-  toolset=gcc-arm64 \
-  variant=release \
-  link=shared \
-  threading=multi \
-  runtime-link=shared \
+  $ ./bjam install toolset=gcc-arm64 \
   --prefix=_install \
   --with-thread \
   --with-system \
   --with-filesystem \
-  -j$(nproc)  
+  -j$(nproc)
   ```
 
 ***
