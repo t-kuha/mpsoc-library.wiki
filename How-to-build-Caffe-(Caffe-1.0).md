@@ -1,41 +1,19 @@
-#### Get source
-- Get Caffe 1.0 source from [Caffe's github](https://github.com/BVLC/caffe/archive/1.0.tar.gz)
+## Get source
 
+- Get Caffe 1.0 source from [my github](https://github.com/t-kuha/caffe.git)
 
-#### Edit Makefile.config
+```shell-session
+$ git clone https://github.com/t-kuha/caffe.git
+$ git clone https://github.com/t-kuha/mpsoc-library.git
+$ export MPSOC_LIB_DIR=$(pwd)/mpsoc-library
+```
 
-- Before
-  ```text
-  # CPU_ONLY := 1
-  
-  # OPENCV_VERSION := 3
-  
-  # CUSTOM_CXX := g++
-  
-  BLAS := atlas
-  
-  INCLUDE_DIRS := $(PYTHON_INCLUDE) /usr/local/include
-  LIBRARY_DIRS := $(PYTHON_LIB) /usr/local/lib /usr/lib
-  ```
+## Build
 
-- After
-  ```text
-  CPU_ONLY := 1
-  
-  OPENCV_VERSION := 3
-  
-  CUSTOM_CXX := aarch64-linux-gnu-g++
-  
-  BLAS := open
-  
-  INCLUDE_DIRS := <Path to zynq-library repo>/dl-framework/caffe-dependency/include
-  LIBRARY_DIRS := <Path to zynq-library repo>/dl-framework/caffe-dependency/lib
-  ```
+```shell-session
+$ cd caffe
+$ cp Makefile.mpsoc.config Makefile.config
 
-#### Build
-- Be sure to source Petalinux's setting.sh
-
-  ```shell-session
-  $ PATH=<Path to protoc for host>/bin:${PATH} make -j`nproc`
-  $ make distribute
-  ```
+$ PATH=<Path to protoc for host>/bin:${PATH} make -j$(nproc)
+$ make distribute
+```
