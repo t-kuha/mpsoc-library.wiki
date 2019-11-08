@@ -1,21 +1,25 @@
 ## Boost
   - Reference: https://stackoverflow.com/questions/29029867/cross-compile-boost-1-57-0-on-ubuntu-for-arm
 
-  ```bash
+  ```shell-session
   $ ./bootstrap.sh 
   
   # Replace the line in project-config.jam:
   #     using gcc ; 
   # with
   #     using gcc : arm64 : aarch64-linux-gnu-g++ ;
-  $ nano project-config.jam 
   
-  $ ./bjam install toolset=gcc-arm64 \
-  > --prefix=<lib output dir> \
-  > --with-thread \
-  > --with-system \
-  > --with-filesystem \
-  > -j`nproc` 
+  $ ./b2 install \
+  toolset=gcc-arm64 \
+  variant=release \
+  link=shared \
+  threading=multi \
+  runtime-link=shared \
+  --prefix=_install \
+  --with-thread \
+  --with-system \
+  --with-filesystem \
+  -j$(nproc)  
   ```
 
 ***
@@ -106,15 +110,18 @@ $ cmake --build . --config Release --target install -- -j$(nproc)
 $ make -j$(nproc) install
 ```
 
-#### OpenBLAS
+***
+
+## OpenBLAS
 
 - Building with CMake causes incompatibility with libtorch; go the Makefile way
 
-```bash
+```shell-session
 # Via Makefile
 $ make -j$(nproc) \
 CC=aarch64-linux-gnu-gcc HOSTCC=gcc \
-CROSS=1 TARGET=ARMV8 PREFIX=<Destination> install 
+CROSS=1 TARGET=ARMV8
+$ make PREFIX=_install install
 
 # or with CMake...
 $ cmake .. -G"Unix Makefiles" -DCMAKE_TOOLCHAIN_FILE=toolchain.make \
