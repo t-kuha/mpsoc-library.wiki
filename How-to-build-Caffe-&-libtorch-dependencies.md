@@ -10,6 +10,10 @@
   #     using gcc : arm64 : aarch64-linux-gnu-g++ ;
   
   $ ./bjam install toolset=gcc-arm64 \
+  variant=release \
+  link=shared \
+  threading=multi \
+  runtime-link=shared \
   --prefix=_install \
   --with-thread \
   --with-system \
