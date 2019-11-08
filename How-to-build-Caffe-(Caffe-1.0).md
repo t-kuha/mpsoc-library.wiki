@@ -14,6 +14,6 @@ $ export MPSOC_LIB_DIR=$(pwd)/mpsoc-library
 $ cd caffe
 $ cp Makefile.mpsoc.config Makefile.config
 
-$ PATH=<Path to protoc for host>/bin:${PATH} make -j$(nproc)
+$ PATH=${MPSOC_LIB_DIR}/dl-framework/protoc-host:${PATH} make -j$(nproc)
 $ make distribute
 ```
