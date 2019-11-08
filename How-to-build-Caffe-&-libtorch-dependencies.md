@@ -18,44 +18,65 @@
   > -j`nproc` 
   ```
 
-#### gflags
+***
 
-```bash
+## gflags
+
+```shell-session
+$ mkdir _mpsoc
+$ cd _mpsoc/
+
 # Configuration
-cmake .. -G"Unix Makefiles" \
+$ cmake .. -G"Unix Makefiles" \
 -DCMAKE_TOOLCHAIN_FILE=toolchain.make \
--DCMAKE_INSTALL_PREFIX=<Destination> \
+-DCMAKE_INSTALL_PREFIX=_install \
 -DCMAKE_BUILD_TYPE=Release \
 -DBUILD_SHARED_LIBS=ON
 
 # Build & install
-$ make -j`nproc` install
+$ cmake --build . --config Release --target install -- -j$(nproc)
 ```
 
-#### glog
+***
 
-```bash
+## glog
+
+```shell-session
+$ mkdir _mpsoc
+$ cd _mpsoc/
+
 # Configuration
 $ cmake .. -G"Unix Makefiles" -DCMAKE_TOOLCHAIN_FILE=toolchain.make \
--DCMAKE_INSTALL_PREFIX=<Destination> \
+-DCMAKE_INSTALL_PREFIX=_install \
 -DBUILD_TESTING=OFF \
 -DCMAKE_BUILD_TYPE=Release \
 -DBUILD_SHARED_LIBS=ON
 
 # Build & install
-$ make -j`nproc` install
+$ cmake --build . --config Release --target install -- -j$(nproc)
 ```
 
-#### leveldb
+***
 
-```bash
-$ CC=aarch64-linux-gnu-gcc CXX=aarch64-linux-gnu-g++ make -j`nproc`
-$ cp -R ./include/leveldb <lib output dir>/include/
-$ cp -R ./out-shared/libleveldb* <lib output dir>/lib
-$ cp -R ./out-static/lib*.a <lib output dir>/lib
+## leveldb
+
+```shell-session
+$ mkdir _mpsoc
+$ cd _mpsoc/
+
+$ cmake .. -G"Unix Makefiles" \
+-DCMAKE_TOOLCHAIN_FILE=toolchain.make \
+-DCMAKE_INSTALL_PREFIX=_install \
+-DCMAKE_BUILD_TYPE=Release \
+-DLEVELDB_BUILD_TESTS=OFF \
+-DLEVELDB_BUILD_BENCHMARKS=OFF \
+-DBUILD_SHARED_LIBS=ON
+
+$ cmake --build . --config Release --target install -- -j$(nproc)
 ```
+***
 
-#### LMDB
+## LMDB
 
 - Modify Makefile
 
@@ -81,7 +102,7 @@ $ cp -R ./out-static/lib*.a <lib output dir>/lib
   
 - Build
 
-```bash
+```shell-session
 $ make -j$(nproc) install
 ```
 
@@ -126,6 +147,9 @@ $ make -j`nproc` install
 ## snappy
 
 ```shell-session
+$ mkdir _mpsoc
+$ cd _mpsoc/
+
 $ cmake .. \
 -G"Unix Makefiles" \
 -DCMAKE_TOOLCHAIN_FILE=toolchain.make \
@@ -133,7 +157,7 @@ $ cmake .. \
 -DCMAKE_BUILD_TYPE=Release \
 -DBUILD_SHARED_LIBS=ON \
 -DSNAPPY_BUILD_TESTS=OFF
-$ /usr/local/bin/cmake --build . --config Release --target install -- -j$(nproc)
+$ cmake --build . --config Release --target install -- -j$(nproc)
 ```
 
 ***
@@ -141,11 +165,6 @@ $ /usr/local/bin/cmake --build . --config Release --target install -- -j$(nproc)
 ## RocksDB
 
 ```shell-session
-# Get source
-$ wget https://github.com/facebook/rocksdb/archive/v6.4.6.tar.gz
-
-$ tar xf v6.4.6.tar.gz 
-$ cd rocksdb-6.4.6/
 $ mkdir _mpsoc
 $ cd _mpsoc/
 
@@ -168,11 +187,6 @@ $ cmake --build . --config Release --target install -- -j$(nproc)
 ## ZeroMQ
 
 ```shell-session
-# Download source
-$ wget https://github.com/zeromq/libzmq/archive/v4.3.2.tar.gz
-
-$ tar xf v4.3.2.tar.gz
-$ cd libzmq-4.3.2/
 $ mkdir _mpsoc
 $ cd _mpsoc
 
