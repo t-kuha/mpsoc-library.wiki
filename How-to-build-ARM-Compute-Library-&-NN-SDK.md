@@ -24,9 +24,11 @@ $ sudo python setup.py install
 ```shell-session
 $ scons -j$(nproc) extra_cxx_flags="-fPIC" \
 benchmark_tests=1 validation_tests=1 \
-neon=1 opencl=0 arch=arm64-v8a debug=0 
+neon=1 opencl=0 arch=arm64-v8a debug=0 \
+install_dir=_install
 ```
 
+- Output will be in _build/\_install/lib/_
 *** 
 
 ## Build ARM NN SDK
