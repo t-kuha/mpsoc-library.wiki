@@ -33,46 +33,62 @@ install_dir=_install
 
 ## Build ARM NN SDK
 
-- Boost must be compiled before building NN SDK
+- Get TensorFlow source
+
+```shell-session
+$ wget https://github.com/tensorflow/tensorflow/archive/v1.15.0.tar.gz
+$ tar xf v1.15.0.tar.gz 
+```
+
+- Get prebuilt dependencies
+
+```shell-session
+$ git clone https://github.com/t-kuha/mpsoc-library.git
+$ export MPSOC_LIB_DIR=$(pwd)/mpsoc-library```
 
 - Prerequisite
-
-  - boost
-  
-  ```shell-session
-  $ ./bjam install toolset=gcc-arm64 --prefix=`pwd`/_install -j`nproc` \
-  link=static cxxflags=-fPIC  \
-  --with-filesystem --with-test --with-log --with-program_options --with-thread
-  ```
   
   - flaltbuffers
   
   ```shell-session
+  # Build for host
   $ cmake .. -G"Unix Makefiles" \
-  -DCMAKE_TOOLCHAIN_FILE=toolchain_mpsoc.make \
   -DCMAKE_INSTALL_PREFIX=_install -DCMAKE_BUILD_TYPE=Release \
   -DFLATBUFFERS_BUILD_SHAREDLIB=OFF -DFLATBUFFERS_BUILD_TESTS=OFF
+  $ cmake --build . --config Release --target install -- -j$(nproc)
+  ```
+
+  ```shell-session
+  # Build for target
+  $ cmake .. -G"Unix Makefiles" \
+  -DCMAKE_TOOLCHAIN_FILE=toolchain.make \
+  -DCMAKE_INSTALL_PREFIX=_install -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_C_FLAGS="-fPIC" -DCMAKE_CXX_FLAGS="-fPIC" \
+  -DFLATBUFFERS_BUILD_SHAREDLIB=OFF -DFLATBUFFERS_BUILD_TESTS=OFF
   
-  $ make -j`nproc` install
+  $ cmake --build . --config Release --target install -- -j$(nproc)
   ```
 
 - NN SDK
 
 ```shell-session
 $ cmake .. -G"Unix Makefiles" \
--DCMAKE_TOOLCHAIN_FILE=toolchain_mpsoc.make \
+-DCMAKE_TOOLCHAIN_FILE=toolchain.make \
 -DCMAKE_INSTALL_PREFIX=_install \
 -DCMAKE_BUILD_TYPE=Release \
--DARMCOMPUTENEON=ON -DARMCOMPUTECL=OFF \
--DBOOST_ROOT=< path to mpsoc-library >/arm/boost \
--DARMCOMPUTE_ROOT=< path to ARM ComputeLibrary source > \
--DARMCOMPUTE_BUILD_DIR=< path to mpsoc-library >/arm/computelibrary \
--DPROTOBUF_ROOT=< path to mpsoc-library >/dl-framework/caffe-dependency \
+-DBOOST_ROOT=${MPSOC_LIB_DIR}/dl-framework/caffe-dependency/ \
+-DARMCOMPUTENEON=ON \
+-DARMCOMPUTE_ROOT=${MPSOC_LIB_DIR}/arm \
+-DARMCOMPUTE_LIBRARIES="${MPSOC_LIB_DIR}/arm/lib/libarm_compute-static.a;${MPSOC_LIB_DIR}/arm/lib/libarm_compute_core-static.a" \
+-DBUILD_ARMNN_QUANTIZER=ON \
+-DBUILD_ARMNN_SERIALIZER=ON \
+-DFLATBUFFERS_ROOT=${MPSOC_LIB_DIR}/arm \
+-DFLATC=<Path to flatc for host> \
 -DBUILD_CAFFE_PARSER=ON \
--DCAFFE_GENERATED_SOURCES=< path to caffe source >/.build_release/src \
+-DCAFFE_GENERATED_SOURCES=<Caffe directory>/.build_release/src \
+-DPROTOBUF_ROOT=${MPSOC_LIB_DIR}/dl-framework/caffe-dependency/ \
 -DBUILD_TF_LITE_PARSER=ON \
--DTF_LITE_SCHEMA_INCLUDE_PATH=< tensorflow source >tensorflow/contrib/lite/schema \
--DFLATBUFFERS_ROOT=< path to mpsoc-library >/arm/flatbuffers
+-DTF_LITE_SCHEMA_INCLUDE_PATH=../../tensorflow-1.15.0/tensorflow/lite/schema/
 
-$ make -j`nproc` install
+$ cmake --build . --config Release --target install -- -j$(nproc)
 ```
