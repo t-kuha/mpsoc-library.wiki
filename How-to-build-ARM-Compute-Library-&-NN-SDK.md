@@ -119,7 +119,9 @@ $ cmake .. -G"Unix Makefiles" \
 -DCAFFE_GENERATED_SOURCES=<Caffe directory>/.build_release/src \
 -DPROTOBUF_ROOT=${MPSOC_LIB_DIR}/dl-framework/caffe-dependency/ \
 -DBUILD_TF_LITE_PARSER=ON \
--DTF_LITE_SCHEMA_INCLUDE_PATH=../../tensorflow-1.15.0/tensorflow/lite/schema/
+-DTF_LITE_SCHEMA_INCLUDE_PATH=../../tensorflow-1.15.0/tensorflow/lite/schema/ \
+-DTF_GENERATED_SOURCES=../../tensorflow-1.15.0/ -DBUILD_TF_PARSER=ON \
+-DONNX_GENERATED_SOURCES=../../onnx-1.6.0/_out/ -DBUILD_ONNX_PARSER=ON
 
 $ cmake --build . --config Release --target install -- -j$(nproc)
 ```
