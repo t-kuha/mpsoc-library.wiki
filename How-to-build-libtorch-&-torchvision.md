@@ -23,7 +23,13 @@ $ git submodule update --init --recursive
 
 ### Build 
 
-- First, build sleef
+- First, build protoc for host
+
+```shell-session
+$ scripts/build_host_protoc.sh
+```
+
+- Then, sleef
 
 ```shell-session
 $ cd third_party/sleef
