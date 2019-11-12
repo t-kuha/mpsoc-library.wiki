@@ -1,9 +1,9 @@
 ## Environment
-  - Host: Ubuntu 16.04 (x64)
+  - Host: Ubuntu 18.04 (x64)
   - CMake: 3.13.3
-  - PetaLinux: 2018.3
-  - libtorch: PyTorch 1.3.0
-  - tochvision: 0.4.0
+  - Toolchain: Vitis 2019.2
+  - libtorch: PyTorch 1.3.1
+  - tochvision: 0.4.2
 
 ***
 
@@ -11,12 +11,12 @@
 
 ### Preparation
 
-- Get source & checkout ver. 1.4.0
+- Get source & checkout ver. 1.3.1
 
 ```shell-session
 $ git clone --recursive https://github.com/pytorch/pytorch
 $ cd pytorch/
-$ git checkout v1.4.0
+$ git checkout v1.3.1
 $ git submodule sync
 $ git submodule update --init --recursive
 ```
@@ -31,14 +31,14 @@ $ mkdir build
 $ cd build/
 
 $ cmake .. -G"Unix Makefiles" -DCMAKE_BUILD_TYPE=Release
-$ /usr/local/bin/cmake --build . -- -j$(nproc)
+$ cmake --build . --target install -- -j$(nproc)
 ```
 
 - Build libtorch (along with caffe2)
 
 ```shell-session
 # Get dependency files
-$ git clone -b 2018.3 https://github.com/t-kuha/mpsoc-library.git 
+$ git clone -b 2019.2 https://github.com/t-kuha/mpsoc-library.git 
 $ export DEPEND_DIR=$(pwd)/mpsoc-library 
 
 $ export CAFFE2_ROOT=$(dirname $(pwd))
