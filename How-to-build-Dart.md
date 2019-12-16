@@ -44,6 +44,7 @@ $ fetch dart
 
 ```shell-session
 $ cd sdk
+$ git checkout <desired version>
 
 # SDK
 $ ./tools/build.py -m release -a arm64 create_sdk
