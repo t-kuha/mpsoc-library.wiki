@@ -1,6 +1,6 @@
 ## Environment
 
-- Ubuntu 16.04
+- Ubuntu 16.04/18.04
   - Based on Google Compute Engine's _ubuntu-1604-xenial-v20190212_ image
 
 ***
@@ -32,13 +32,9 @@ $ git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git _to
 $ export PATH=$(pwd)/_tools/bin:$(pwd)/_tools/depot_tools:${PATH}
 ```
 
-***
-
-## Get DART source
+- Get DART source
 
 ```shell-session
-$ mkdir dart-sdk
-$ cd dart-sdk
 $ fetch dart
 ```
 
@@ -52,7 +48,7 @@ $ cd sdk
 # SDK
 $ ./tools/build.py -m release -a arm64 create_sdk
 
-# AOT compiler
+# For newer version of DART, the following steps will not be necessary
 $ ./tools/build.py -m release -a arm64 copy_gen_kernel_snapshot copy_dart2aot
 $ ./tools/build.py -m release -a arm64 copy_gen_snapshot copy_dartaotruntime
 ```
