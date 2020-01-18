@@ -1,9 +1,9 @@
 ## Environment
-  - Host: Ubuntu 18.04 (x64)
-  - CMake: 3.13.3
-  - Toolchain: Vitis 2019.2
-  - libtorch: PyTorch 1.3.1
-  - tochvision: 0.4.2
+  - __Host__: Ubuntu 18.04 (x86_64)
+  - __CMake__: 3.16.0
+  - __Toolchain__: Vitis 2019.2
+  - __libtorch__: PyTorch 1.4.0
+  - __tochvision__: 0.5.0
 
 ***
 
@@ -11,12 +11,14 @@
 
 ### Preparation
 
-- Get source & checkout ver. 1.3.1
+- Get source & checkout ver. 1.4.0
 
 ```shell-session
 $ git clone --recursive https://github.com/pytorch/pytorch
 $ cd pytorch/
-$ git checkout v1.3.1
+$ export LIBTORCH_ROOT=$(pwd)
+
+$ git checkout v1.4.0
 $ git submodule sync
 $ git submodule update --init --recursive
 ```
@@ -29,15 +31,17 @@ $ git submodule update --init --recursive
 $ scripts/build_host_protoc.sh
 ```
 
-- Then, sleef
+- Then, sleef for host
 
 ```shell-session
 $ cd third_party/sleef
 $ mkdir build
 $ cd build/
 
-$ cmake .. -G"Unix Makefiles" -DCMAKE_BUILD_TYPE=Release
-$ cmake --build . --target install -- -j$(nproc)
+$ /usr/local/bin/cmake .. -G"Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=_install
+$ /usr/local/bin/cmake --build . --target install -- -j$(nproc)
+
+$ cd ../..
 ```
 
 - Build libtorch (along with caffe2)
@@ -47,12 +51,13 @@ $ cmake --build . --target install -- -j$(nproc)
 $ git clone -b 2019.2 https://github.com/t-kuha/mpsoc-library.git 
 $ export DEPEND_DIR=$(pwd)/mpsoc-library 
 
-$ export CAFFE2_ROOT=$(dirname $(pwd))
-$ /usr/local/bin/cmake ${CAFFE2_ROOT} -G"Unix Makefiles" \
+$ /usr/local/bin/cmake ${LIBTORCH_ROOT} -G"Unix Makefiles" \
 -DCMAKE_INSTALL_PREFIX=$(pwd)/_install -DCMAKE_BUILD_TYPE=Release \
--DCAFFE2_CUSTOM_PROTOC_EXECUTABLE=${CAFFE2_ROOT}/build_host_protoc/bin/protoc \
+-DCAFFE2_CUSTOM_PROTOC_EXECUTABLE=${LIBTORCH_ROOT}/build_host_protoc/bin/protoc \
 -DCMAKE_TOOLCHAIN_FILE=toolchain.make \
 -DCMAKE_PREFIX_PATH=${DEPEND_DIR}/dl-framework/caffe-dependency \
+-DPYTHON_EXECUTABLE=$(which python) \
+-C${DEPEND_DIR}/dl-framework/libtorch/TryRunResults.cmake \
 -DBUILDING_WITH_TORCH_LIBS=ON \
 -DBUILD_BENCHMARK=ON -DBUILD_BINARY=ON \
 -DBUILD_CAFFE2_MOBILE=ON -DBUILD_CAFFE2_OPS=ON \
@@ -64,7 +69,7 @@ $ /usr/local/bin/cmake ${CAFFE2_ROOT} -G"Unix Makefiles" \
 -DBUILD_QUAD=OFF -DBUILD_SHARED_LIBS=ON \
 -DBUILD_TEST=ON -DBUILD_TESTS=ON \
 -DUSE_ASAN=OFF -DUSE_C10D_GLOO=OFF \
--DUSE_CUDA=OFF -DUSE_DISTRIBUTED=ON \
+-DUSE_CUDA=OFF -DUSE_DISTRIBUTED=OFF \
 -DUSE_FBGEMM=ON -DUSE_FFMPEG=ON \
 -DUSE_GFLAGS=ON -DUSE_GLOG=ON \
 -DUSE_GLOO=OFF -DUSE_IBVERBS=OFF \
@@ -84,24 +89,9 @@ $ /usr/local/bin/cmake ${CAFFE2_ROOT} -G"Unix Makefiles" \
 -DUSE_SYSTEM_EIGEN_INSTALL=OFF -DUSE_TBB=OFF \
 -DUSE_TENSORRT=OFF -DUSE_ZMQ=ON -DUSE_ZSTD=OFF \
 -DBLAS=OpenBLAS -DBUILD_ATEN_ONLY=OFF \
--C${DEPEND_DIR}/dl-framework/libtorch/TryRunResults.cmake \
--DPYTHON_EXECUTABLE=$(which python) \
--DNATIVE_BUILD_DIR=${CAFFE2_ROOT}/third_party/sleef/build \
--D_FFMPEG_AVCODEC_INCLUDE_DIRS=${DEPEND_DIR}/imaging/ffmpeg/include \
--D_FFMPEG_AVCODEC_LIBRARY_DIRS=${DEPEND_DIR}/imaging/ffmpeg/lib \
--D_FFMPEG_AVFORMAT_LIBRARY_DIRS=${DEPEND_DIR}/imaging/ffmpeg/lib \
--D_FFMPEG_AVUTIL_LIBRARY_DIRS=${DEPEND_DIR}/imaging/ffmpeg/lib \
--D_FFMPEG_SWSCALE_LIBRARY_DIRS=${DEPEND_DIR}/imaging/ffmpeg/lib \
--D_FFMPEG_SWRESAMPLE_LIBRARY_DIRS=${DEPEND_DIR}/imaging/ffmpeg/lib \
--DSLEEF_SUPPORTED_EXTENSIONS="SVE" \
--DHAVE_GNU_POSIX_REGEX=FALSE \
--DHAVE_POSIX_REGEX=TRUE \
--DHAVE_STD_REGEX=TRUE \
 -DCMAKE_CXX_FLAGS="-L${DEPEND_DIR}/dl-framework/caffe-dependency/lib \
--L${DEPEND_DIR}/imaging/ffmpeg/lib \
 -llmdb -lleveldb -lsnappy -lopencv_core -lopencv_highgui -lopencv_imgcodecs \
--lopencv_imgproc -lopencv_video -lopencv_videoio -lavcodec -lavfilter \
--lavformat -lavutil -lswresample -lswscale -lzmq -lrocksdb"
+-lopencv_imgproc -lopencv_video -lopencv_videoio -lzmq -lrocksdb"
 
 $ /usr/local/bin/cmake --build . --target install -- -j$(nproc)
 ```
