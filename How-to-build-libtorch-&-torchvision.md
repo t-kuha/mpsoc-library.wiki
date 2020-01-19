@@ -122,5 +122,8 @@ $ /usr/local/bin/cmake .. -G"Unix Makefiles" \
 -DTorch_DIR=${DEPEND_DIR}/dl-framework/libtorch/share/cmake/Torch \
 -DCMAKE_PREFIX_PATH=${DEPEND_DIR}/dl-framework/caffe-dependency 
 
+# Edit CMakeFiles/torchvision.dir/flags.make
+# "-D_GLIBCXX_USE_CXX11_ABI=" -> "-D_GLIBCXX_USE_CXX11_ABI=0"
+
 $ /usr/local/bin/cmake --build . --config Release --target install -- -j$(nproc)
 ```
