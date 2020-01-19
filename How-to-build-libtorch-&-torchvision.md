@@ -38,7 +38,8 @@ $ cd third_party/sleef
 $ mkdir build
 $ cd build/
 
-$ /usr/local/bin/cmake .. -G"Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=_install
+$ /usr/local/bin/cmake .. -G"Unix Makefiles" \
+-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=_install
 $ /usr/local/bin/cmake --build . --target install -- -j$(nproc)
 
 $ cd ../..
@@ -103,10 +104,10 @@ $ /usr/local/bin/cmake --build . --target install -- -j$(nproc)
 ### Preparation
 
 ```shell-session
-$ wget https://github.com/pytorch/vision/archive/v0.4.0.tar.gz
-$ tar xf v0.4.0.tar.gz
+$ wget https://github.com/pytorch/vision/archive/v0.5.0.tar.gz
+$ tar xf v0.5.0.tar.gz
 
-$ cd vision-0.4.0/
+$ cd vision-0.5.0/
 $ mkdir _mpsoc
 $ cd _mpsoc
 ```
