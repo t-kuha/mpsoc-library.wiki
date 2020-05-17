@@ -11,7 +11,7 @@ $ wget https://github.com/larq/compute-engine/archive/v0.3.0.tar.gz
 $ wget https://github.com/tensorflow/tensorflow/archive/v2.2.0.tar.gz
 
 $ tar xf v0.3.0.tar.gz
-$ tar xf ../v2.2.0.tar.gz -C compute-engine-0.3.0/third_party/tensorflow/ --strip-components=1
+$ tar xf v2.2.0.tar.gz -C compute-engine-0.3.0/third_party/tensorflow/ --strip-components=1
 ```
 
 ## Edit source
