@@ -39,7 +39,7 @@ $ mkdir build
 $ cd build/
 
 $ /usr/local/bin/cmake .. -G"Unix Makefiles" \
--DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=_install
+-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=_install -DBUILD_TESTS=OFF
 $ /usr/local/bin/cmake --build . --target install -- -j$(nproc)
 
 $ cd ../..
